@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="Wine List | B on the Rocks" data-es="Carta de Vinos | B on the Rocks">Wine List | B on the Rocks</title>
+<meta name="description" data-en="The wine list at B on the Rocks, Alcalá, Tenerife: Canarian, Spanish and French whites, reds, rosés and sparkling." data-es="La carta de vinos de B on the Rocks, Alcalá, Tenerife: blancos, tintos, rosados y espumosos canarios, españoles y franceses." content="The wine list at B on the Rocks, Alcalá, Tenerife: Canarian, Spanish and French whites, reds, rosés and sparkling.">
+<link rel="icon" href="brand_assets/Logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1C1815', gold: '#B9863C', brass: '#8A6A30',
+          lightgold: '#D9B877', parchment: '#F6F1E6',
+        },
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="font-sans">
+
+<!-- NAV -->
+<nav id="site-nav" class="fixed top-0 inset-x-0 z-50" data-always-solid="true">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="brand_assets/logo_white.jpg" alt="B on the Rocks" class="h-11 w-auto rounded-sm">
+      <span class="hidden sm:block eyebrow text-[0.62rem] text-lightgold leading-tight">
+        <span class="i18n-en">Tenerife<br>Restaurant</span><span class="i18n-es" hidden>Tenerife<br>Restaurante</span>
+      </span>
+    </a>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="menu.html" class="btn-pill"><span class="i18n-en">Menu</span><span class="i18n-es" hidden>Menú</span></a>
+      <a href="wine.html" class="nav-link active"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></a>
+      <a href="drinks.html" class="btn-pill"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></a>
+      <button type="button" data-reserve-open class="btn-solid"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar Mesa</span></button>
+      <span class="w-px h-5 bg-parchment/20 mx-1"></span>
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-lightgold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M3 12h18M12 3c2.5 2.5 3.75 5.5 3.75 9s-1.25 6.5-3.75 9c-2.5-2.5-3.75-5.5-3.75-9S9.5 5.5 12 3Z"/></svg>
+        <div class="lang-toggle" role="group" aria-label="Choose language / Elige idioma">
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+    <button id="nav-toggle" aria-expanded="false" aria-label="Toggle menu" class="md:hidden text-parchment p-2 -mr-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden bg-ink/95 backdrop-blur px-6 pb-6 flex flex-col gap-3">
+    <a href="menu.html" class="btn-pill justify-center"><span class="i18n-en">Menu</span><span class="i18n-es" hidden>Menú</span></a>
+    <a href="wine.html" class="btn-pill justify-center"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></a>
+    <a href="drinks.html" class="btn-pill justify-center"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></a>
+    <button type="button" data-reserve-open class="btn-solid justify-center"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar Mesa</span></button>
+    <div class="lang-toggle mx-auto mt-1" role="group" aria-label="Language / Idioma">
+      <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<header class="relative min-h-[440px] md:h-[52vh] md:min-h-[380px] grain">
+  <img src="brand_assets/photos/dinner.png" alt="Wine on the terrace at B on the Rocks" class="absolute inset-0 w-full h-full object-cover object-[50%_30%]">
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-ink/90"></div>
+  <div class="relative z-10 min-h-full flex flex-col items-center justify-center text-center px-6 pt-28 pb-14 md:pt-0 md:pb-0">
+    <p class="eyebrow text-lightgold text-xs md:text-sm mb-4">
+      <span class="i18n-en">White &middot; Red &middot; Rosé</span>
+      <span class="i18n-es" hidden>Blanco &middot; Tinto &middot; Rosado</span>
+    </p>
+    <h1 class="font-bold text-parchment text-5xl md:text-6xl tracking-tight mb-6"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></h1>
+    <p class="accent text-parchment/80 max-w-md mb-8">
+      <span class="i18n-en">From Tenerife's volcanic Listán vines to Burgundy and Bordeaux.</span>
+      <span class="i18n-es" hidden>Desde las viñas volcánicas de Listán en Tenerife hasta Borgoña y Burdeos.</span>
+    </p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <button type="button" data-reserve-open class="btn-solid"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar Mesa</span></button>
+      <a href="brand_assets/wine_menu.pdf" download class="btn-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5m0 0 4.5-4.5M12 16.5V3" /></svg>
+        <span class="i18n-en">Download PDF</span><span class="i18n-es" hidden>Descargar PDF</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 md:px-10 py-20 md:py-28">
+
+  <!-- WHITE -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-3">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">White Wine</span><span class="i18n-es" hidden>Vino Blanco</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <p class="text-center tag mb-8"><span class="i18n-en">Glass / Bottle</span><span class="i18n-es" hidden>Copa / Botella</span></p>
+
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">TLG Torrelongares</p>
+        <p class="text-sm text-ink/50">Cariñena, Spain &middot; 100% Macabeo</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">5 / 22</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Tajinaste Blanco</p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; 90% Listán Blanco, 10% Albillo Criollo</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">8 / 29</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Tajinaste Afrutado</p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; 95% Listán Blanco, 5% Moscatel</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">8 / 29</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">40 Días y 40 Noches</p>
+        <p class="text-sm text-ink/50">Tacoronte-Acentejo, Tenerife &middot; Gual, Marmajuelo, Vijariego Blanco, Listán Blanco</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">45</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Chablis 1er Cru Hamelin</p>
+        <p class="text-sm text-ink/50">Burgundy, France &middot; 100% Chardonnay</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">60</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Pouilly-Fuissé</p>
+        <p class="text-sm text-ink/50">Burgundy, France &middot; 100% Chardonnay</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">72</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Ledea Caramel <span class="tag"><span class="i18n-en">Dessert Wine</span><span class="i18n-es" hidden>Vino de Postre</span></span></p>
+        <p class="text-sm text-ink/50">Baja Montaña, Liédena, Spain &middot; 100% Moscatel</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">6 / 35</p>
+    </div>
+  </section>
+
+  <!-- RED -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-3">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Red Wine</span><span class="i18n-es" hidden>Vino Tinto</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <p class="text-center tag mb-8"><span class="i18n-en">Glass / Bottle</span><span class="i18n-es" hidden>Copa / Botella</span></p>
+
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Zuazo Gastón <span class="tag">13.5%</span></p>
+        <p class="text-sm text-ink/50">La Rioja, Spain &middot; 100% Tempranillo</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">5 / 22</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Tajinaste Roble <span class="tag">13.5%</span></p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; 100% Listán Negro</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">8 / 30</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Mi Niño Tabares <span class="tag">12.5%</span></p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; Listán Negro, Tempranillo</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">55</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Tresmano <span class="tag">14.5%</span></p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; 100% Tempranillo</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">82</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Saint-Émilion Grand Cru <span class="tag">14.5%</span></p>
+        <p class="text-sm text-ink/50">Bordeaux, France &middot; 90% Merlot, 10% Cabernet Franc</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">55</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Châteauneuf-du-Pape <span class="tag">15.5%</span></p>
+        <p class="text-sm text-ink/50">Rhône, France &middot; 90% Grenache, 8% Syrah, 2% Mourvèdre</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">85</p>
+    </div>
+  </section>
+
+  <!-- ROSÉ -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-3">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Rosé Wine</span><span class="i18n-es" hidden>Vino Rosado</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <p class="text-center tag mb-8"><span class="i18n-en">Glass / Bottle</span><span class="i18n-es" hidden>Copa / Botella</span></p>
+
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Tajinaste <span class="tag">13.5%</span></p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; 100% Listán Negro</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">7 / 28</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Cariñoso Tabares <span class="tag">13.5%</span></p>
+        <p class="text-sm text-ink/50">La Orotava, Tenerife &middot; 100% Listán Negro</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">55</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">D&amp;D Lagarto <span class="tag">13.5%</span></p>
+        <p class="text-sm text-ink/50">Castilla y León, Spain &middot; 100% Tempranillo</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">5,5 / 21</p>
+    </div>
+  </section>
+
+  <!-- SPARKLING & CHAMPAGNE -->
+  <section class="reveal">
+    <div class="flex items-center gap-4 mb-3">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Sparkling &amp; Champagne</span><span class="i18n-es" hidden>Espumosos y Champán</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <p class="text-center tag mb-8"><span class="i18n-en">Glass / Bottle</span><span class="i18n-es" hidden>Copa / Botella</span></p>
+
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Miquel Pons Brut Nature <span class="tag"><span class="i18n-en">Cava, organic &middot; 11.5%</span><span class="i18n-es" hidden>Cava, ecológico &middot; 11,5%</span></span></p>
+        <p class="text-sm text-ink/50">55% Xarel·lo, 40% Macabeu, 5% Parellada</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">5,5 / 20</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Moët &amp; Chandon <span class="tag"><span class="i18n-en">200ml bottle</span><span class="i18n-es" hidden>botella 200ml</span></span></p>
+        <p class="text-sm text-ink/50">Champagne, France &middot; Pinot Noir, Pinot Meunier, Chardonnay</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">40</p>
+    </div>
+    <div class="dish py-5 flex items-baseline justify-between gap-4">
+      <div>
+        <p class="accent text-lg">Marcellin Beaufort 1er Cru "Les Facettes"</p>
+        <p class="text-sm text-ink/50">Champagne, France &middot; 70% Pinot Noir, 30% Chardonnay</p>
+      </div>
+      <p class="font-semibold text-brass whitespace-nowrap">69</p>
+    </div>
+  </section>
+
+  <div class="mt-20 text-center reveal">
+    <a href="brand_assets/wine_menu.pdf" download class="btn-dark">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5m0 0 4.5-4.5M12 16.5V3" /></svg>
+      <span class="i18n-en">Download Full Wine List (PDF)</span><span class="i18n-es" hidden>Descargar Carta de Vinos Completa (PDF)</span>
+    </a>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#141110] text-parchment/70 pt-16 pb-8 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 mb-12">
+    <div>
+      <img src="brand_assets/logo_white.jpg" alt="B on the Rocks" class="h-14 w-auto mb-4 rounded-sm">
+      <p class="text-sm leading-relaxed text-parchment/60 max-w-xs">
+        <span class="i18n-en">An antique restaurant in the center of Alcalá village, Tenerife.</span>
+        <span class="i18n-es" hidden>Un restaurante de anticuario en el centro del pueblo de Alcalá, Tenerife.</span>
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow text-lightgold text-[0.65rem] mb-4"><span class="i18n-en">Explore</span><span class="i18n-es" hidden>Explorar</span></p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="index.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Home</span><span class="i18n-es" hidden>Inicio</span></a></li>
+        <li><a href="menu.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Menu</span><span class="i18n-es" hidden>Menú</span></a></li>
+        <li><a href="wine.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></a></li>
+        <li><a href="drinks.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow text-lightgold text-[0.65rem] mb-4"><span class="i18n-en">Reach Out</span><span class="i18n-es" hidden>Contacto</span></p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="tel:+34653786668" class="hover:text-lightgold transition-colors">+34 653 78 66 68</a></li>
+        <li>C. la Pl., 13, 38686 Alcalá</li>
+        <li><a href="https://www.instagram.com/bontherocks/" target="_blank" rel="noopener" class="hover:text-lightgold transition-colors">@bontherocks</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto rule-line mb-6"></div>
+  <p class="max-w-6xl mx-auto text-xs text-parchment/40 text-center md:text-left">&copy; 2026 B on the Rocks &middot; Calle la Plaza 13, Alcalá, Santa Cruz de Tenerife</p>
+</footer>
+
+<!-- RESERVE MODAL -->
+<div id="reserve-modal" class="hidden fixed inset-0 z-[100]" aria-hidden="true">
+  <div class="absolute inset-0 bg-ink/80 backdrop-blur-sm" data-reserve-close></div>
+  <div class="relative z-10 flex min-h-full items-center justify-center p-4 sm:p-6">
+    <div class="relative w-full max-w-md bg-parchment rounded-2xl shadow-gold-lg grain max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="reserve-title">
+      <button type="button" class="absolute top-4 right-4 text-ink/40 hover:text-ink transition-colors z-10" data-reserve-close aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+      </button>
+      <div class="p-8 sm:p-10 relative z-[6]">
+        <div id="reserve-form-state">
+          <p class="eyebrow text-brass text-xs mb-2 text-center"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar una Mesa</span></p>
+          <h3 id="reserve-title" class="font-bold text-2xl md:text-3xl text-center mb-2"><span class="i18n-en">Join Us On The Rocks</span><span class="i18n-es" hidden>Únete a Nosotros</span></h3>
+          <p class="text-center text-sm text-ink/55 font-light mb-7"><span class="i18n-en">Dinner served 18:00–23:00, last orders 22:00.</span><span class="i18n-es" hidden>Cena servida de 18:00 a 23:00, última comanda 22:00.</span></p>
+          <form id="reserve-form" class="space-y-4">
+            <div class="reserve-field">
+              <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Name</span><span class="i18n-es" hidden>Nombre</span></label>
+              <input type="text" name="name" required class="reserve-input" data-en-placeholder="Your full name" data-es-placeholder="Tu nombre completo" placeholder="Your full name">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="reserve-field">
+                <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Guests</span><span class="i18n-es" hidden>Comensales</span></label>
+                <select name="size" required class="reserve-input">
+                  <option data-en-text="1 Guest" data-es-text="1 Persona">1 Guest</option>
+                  <option data-en-text="2 Guests" data-es-text="2 Personas" selected>2 Guests</option>
+                  <option data-en-text="3 Guests" data-es-text="3 Personas">3 Guests</option>
+                  <option data-en-text="4 Guests" data-es-text="4 Personas">4 Guests</option>
+                  <option data-en-text="5 Guests" data-es-text="5 Personas">5 Guests</option>
+                  <option data-en-text="6 Guests" data-es-text="6 Personas">6 Guests</option>
+                  <option data-en-text="7 Guests" data-es-text="7 Personas">7 Guests</option>
+                  <option data-en-text="8 Guests" data-es-text="8 Personas">8 Guests</option>
+                  <option data-en-text="9+ Guests (please call)" data-es-text="9+ Personas (llamar, por favor)">9+ Guests (please call)</option>
+                </select>
+              </div>
+              <div class="reserve-field">
+                <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Date</span><span class="i18n-es" hidden>Fecha</span></label>
+                <input type="date" name="date" required class="reserve-input">
+              </div>
+            </div>
+            <div class="reserve-field">
+              <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Time</span><span class="i18n-es" hidden>Hora</span></label>
+              <select name="time" required class="reserve-input">
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00" selected>19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+                <option value="22:00">22:00</option>
+              </select>
+            </div>
+            <div class="reserve-field">
+              <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Message</span><span class="i18n-es" hidden>Mensaje</span> <span class="text-ink/35 normal-case tracking-normal font-normal">(<span class="i18n-en">optional</span><span class="i18n-es" hidden>opcional</span>)</span></label>
+              <textarea name="message" rows="3" class="reserve-input" data-en-placeholder="Allergies, special occasions, seating preferences…" data-es-placeholder="Alergias, ocasiones especiales, preferencias de mesa…" placeholder="Allergies, special occasions, seating preferences…"></textarea>
+            </div>
+            <button type="submit" class="btn-solid w-full justify-center">
+              <span class="i18n-en">Request Reservation</span><span class="i18n-es" hidden>Solicitar Reserva</span>
+            </button>
+            <p class="text-center text-xs text-ink/40 font-light"><span class="i18n-en">Prefer to talk it through?</span><span class="i18n-es" hidden>¿Prefieres hablarlo?</span> <a href="tel:+34653786668" class="text-brass hover:underline">+34 653 78 66 68</a></p>
+          </form>
+        </div>
+        <div id="reserve-confirm-state" class="hidden text-center py-6">
+          <div class="mx-auto mb-5 h-14 w-14 rounded-full bg-brass/10 flex items-center justify-center text-brass">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+          </div>
+          <h3 class="font-bold text-2xl mb-3"><span class="i18n-en">Request Received</span><span class="i18n-es" hidden>Solicitud Recibida</span></h3>
+          <p id="reserve-confirm-detail" class="text-sm text-ink/70 font-light leading-relaxed max-w-xs mx-auto"></p>
+          <button type="button" data-reserve-close class="btn-dark mt-7"><span class="i18n-en">Close</span><span class="i18n-es" hidden>Cerrar</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="Drinks | B on the Rocks" data-es="Bebidas | B on the Rocks">Drinks | B on the Rocks</title>
+<meta name="description" data-en="Coffee, cocktails, spirits and beer at B on the Rocks, Alcalá, Tenerife." data-es="Café, cócteles, licores y cerveza en B on the Rocks, Alcalá, Tenerife." content="Coffee, cocktails, spirits and beer at B on the Rocks, Alcalá, Tenerife.">
+<link rel="icon" href="brand_assets/Logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1C1815', gold: '#B9863C', brass: '#8A6A30',
+          lightgold: '#D9B877', parchment: '#F6F1E6',
+        },
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="font-sans">
+
+<!-- NAV -->
+<nav id="site-nav" class="fixed top-0 inset-x-0 z-50" data-always-solid="true">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="brand_assets/logo_white.jpg" alt="B on the Rocks" class="h-11 w-auto rounded-sm">
+      <span class="hidden sm:block eyebrow text-[0.62rem] text-lightgold leading-tight">
+        <span class="i18n-en">Tenerife<br>Restaurant</span><span class="i18n-es" hidden>Tenerife<br>Restaurante</span>
+      </span>
+    </a>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="menu.html" class="btn-pill"><span class="i18n-en">Menu</span><span class="i18n-es" hidden>Menú</span></a>
+      <a href="wine.html" class="btn-pill"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></a>
+      <a href="drinks.html" class="nav-link active"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></a>
+      <button type="button" data-reserve-open class="btn-solid"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar Mesa</span></button>
+      <span class="w-px h-5 bg-parchment/20 mx-1"></span>
+      <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+      </div>
+    </div>
+    <button id="nav-toggle" aria-expanded="false" aria-label="Toggle menu" class="md:hidden text-parchment p-2 -mr-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden bg-ink/95 backdrop-blur px-6 pb-6 flex flex-col gap-3">
+    <a href="menu.html" class="btn-pill justify-center"><span class="i18n-en">Menu</span><span class="i18n-es" hidden>Menú</span></a>
+    <a href="wine.html" class="btn-pill justify-center"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></a>
+    <a href="drinks.html" class="btn-pill justify-center"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></a>
+    <button type="button" data-reserve-open class="btn-solid justify-center"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar Mesa</span></button>
+    <div class="lang-toggle mx-auto mt-1" role="group" aria-label="Language / Idioma">
+      <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<header class="relative min-h-[440px] md:h-[52vh] md:min-h-[380px] grain">
+  <img src="brand_assets/photos/barraquito.png" alt="Barraquito at B on the Rocks" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-ink/90"></div>
+  <div class="relative z-10 min-h-full flex flex-col items-center justify-center text-center px-6 pt-28 pb-14 md:pt-0 md:pb-0">
+    <p class="eyebrow text-lightgold text-xs md:text-sm mb-4">
+      <span class="i18n-en">Coffee &middot; Cocktails &middot; Spirits</span>
+      <span class="i18n-es" hidden>Café &middot; Cócteles &middot; Licores</span>
+    </p>
+    <h1 class="font-bold text-parchment text-5xl md:text-6xl tracking-tight mb-6"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></h1>
+    <p class="accent text-parchment/80 max-w-md mb-8">
+      <span class="i18n-en">Slow espresso by day, something stronger once the sun goes down.</span>
+      <span class="i18n-es" hidden>Espresso tranquilo de día, algo más fuerte cuando cae el sol.</span>
+    </p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <button type="button" data-reserve-open class="btn-solid"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar Mesa</span></button>
+      <a href="brand_assets/drinks_menu.pdf" download class="btn-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5m0 0 4.5-4.5M12 16.5V3" /></svg>
+        <span class="i18n-en">Download PDF</span><span class="i18n-es" hidden>Descargar PDF</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 md:px-10 py-20 md:py-28">
+
+  <!-- COFFEE -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-10">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Coffee</span><span class="i18n-es" hidden>Café</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-x-10">
+      <ul class="divide-y divide-ink/10">
+        <li class="py-4 flex justify-between"><span>Espresso / Double Espresso</span><span class="font-semibold text-brass">1,5 / 2,5</span></li>
+        <li class="py-4 flex justify-between"><span>Café Americano</span><span class="font-semibold text-brass">2</span></li>
+        <li class="py-4 flex justify-between"><span>Cortado / Double Cortado</span><span class="font-semibold text-brass">2 / 3,5</span></li>
+        <li class="py-4 flex justify-between"><span>Leche y Leche</span><span class="font-semibold text-brass">2,5</span></li>
+        <li class="py-4 flex justify-between sm:border-b-0"><span>Cappuccino</span><span class="font-semibold text-brass">3,5</span></li>
+      </ul>
+      <ul class="divide-y divide-ink/10">
+        <li class="py-4 flex justify-between"><span>Café Latte Macchiato</span><span class="font-semibold text-brass">3,5</span></li>
+        <li class="py-4 flex justify-between"><span>Café Con Leche <span class="tag block sm:inline i18n-en">coffee w/ milk</span></span><span class="font-semibold text-brass">2,5</span></li>
+        <li class="py-4 flex justify-between"><span>Barraquito</span><span class="font-semibold text-brass">5</span></li>
+        <li class="py-4 flex justify-between sm:border-b-0"><span><span class="i18n-en">Irish Coffee</span><span class="i18n-es" hidden>Café Irlandés</span></span><span class="font-semibold text-brass">8</span></li>
+      </ul>
+    </div>
+    <p class="tag text-center mt-6">
+      <span class="i18n-en">Ask your waiter for decaffeinated coffee</span>
+      <span class="i18n-es" hidden>Para café descafeinado, pregunta a tu camarero</span>
+    </p>
+  </section>
+
+  <!-- SOFT DRINKS -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-10">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Soft Drinks</span><span class="i18n-es" hidden>Refrescos</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-x-10">
+      <ul class="divide-y divide-ink/10">
+        <li class="py-4 flex justify-between"><span>Agua <span class="tag block sm:inline i18n-en">water</span></span><span class="font-semibold text-brass">2,5</span></li>
+        <li class="py-4 flex justify-between"><span>Agua Con Gas <span class="tag block sm:inline i18n-en">sparkling water</span></span><span class="font-semibold text-brass">3</span></li>
+        <li class="py-4 flex justify-between sm:border-b-0"><span>Coca-Cola &middot; Fanta &middot; Sprite &middot; Tonic</span></li>
+      </ul>
+      <ul class="divide-y divide-ink/10">
+        <li class="py-4 flex justify-between"><span>Zumos Variados <span class="tag block sm:inline i18n-en">juices</span></span><span class="font-semibold text-brass">2,5</span></li>
+        <li class="py-4 flex justify-between"><span>Ginger Beer</span><span class="font-semibold text-brass">3</span></li>
+        <li class="py-4 flex justify-between sm:border-b-0"><span>Zumo de Naranja Natural <span class="tag block sm:inline i18n-en">fresh orange juice</span></span><span class="font-semibold text-brass">5</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NON-ALCOHOLIC COCKTAILS -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-10">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Non-Alcoholic Cocktails</span><span class="i18n-es" hidden>Cócteles Sin Alcohol</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="rounded-xl border border-brass/20 p-6">
+        <p class="accent text-lg mb-3">Virgin Mojito</p>
+        <ul class="text-sm text-ink/60 space-y-1 mb-4 font-light">
+          <li><span class="i18n-en">Fresh lime juice</span><span class="i18n-es" hidden>Zumo de lima fresco</span></li>
+          <li><span class="i18n-en">Mint</span><span class="i18n-es" hidden>Menta</span></li>
+          <li><span class="i18n-en">Muscovado sugar</span><span class="i18n-es" hidden>Azúcar moscabado</span></li>
+          <li><span class="i18n-en">Soda water</span><span class="i18n-es" hidden>Agua con gas</span></li>
+          <li>Sprite</li>
+        </ul>
+        <p class="font-semibold text-brass">6 €</p>
+      </div>
+      <div class="rounded-xl border border-brass/20 p-6">
+        <p class="accent text-lg mb-3">nonAlcaláholic</p>
+        <ul class="text-sm text-ink/60 space-y-1 mb-4 font-light">
+          <li><span class="i18n-en">0% Tanqueray Gin</span><span class="i18n-es" hidden>Ginebra Tanqueray 0%</span></li>
+          <li><span class="i18n-en">Passion fruit purée</span><span class="i18n-es" hidden>Puré de maracuyá</span></li>
+          <li><span class="i18n-en">Vanilla syrup</span><span class="i18n-es" hidden>Jarabe de vainilla</span></li>
+          <li><span class="i18n-en">Mango juice</span><span class="i18n-es" hidden>Zumo de mango</span></li>
+          <li><span class="i18n-en">Guayaba juice</span><span class="i18n-es" hidden>Zumo de guayaba</span></li>
+        </ul>
+        <p class="font-semibold text-brass">7 €</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSIC COCKTAILS -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-10">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Classic Cocktails</span><span class="i18n-es" hidden>Cócteles Clásicos</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-x-10">
+      <ul class="divide-y divide-ink/10">
+        <li class="py-4 flex justify-between"><span>Aperol Spritz</span><span class="font-semibold text-brass">7 €</span></li>
+        <li class="py-4 flex justify-between"><span>Sex on the Beach</span><span class="font-semibold text-brass">7 €</span></li>
+        <li class="py-4 flex justify-between"><span>Hugo</span><span class="font-semibold text-brass">7 €</span></li>
+        <li class="py-4 flex justify-between sm:border-b-0"><span>Margarita</span><span class="font-semibold text-brass">7 €</span></li>
+      </ul>
+      <ul class="divide-y divide-ink/10">
+        <li class="py-4 flex justify-between"><span>Negroni</span><span class="font-semibold text-brass">9 €</span></li>
+        <li class="py-4 flex justify-between"><span>Old Fashioned</span><span class="font-semibold text-brass">9 €</span></li>
+        <li class="py-4 flex justify-between"><span>Mojito</span><span class="font-semibold text-brass">9 €</span></li>
+        <li class="py-4 flex justify-between sm:border-b-0"><span>Long Beach Iced Tea</span><span class="font-semibold text-brass">9 €</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SPIRITS -->
+  <section class="mb-20 reveal">
+    <div class="flex items-center gap-4 mb-10">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Spirits</span><span class="i18n-es" hidden>Licores</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-x-10 mb-12">
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Whisky Blended</span><span class="i18n-es" hidden>Whisky de Mezcla</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Johnny Walker Red</span><span class="font-semibold text-brass">6</span></li>
+          <li class="py-3 flex justify-between"><span>Johnny Walker Black</span><span class="font-semibold text-brass">7</span></li>
+          <li class="py-3 flex justify-between"><span>Johnny Walker Gold</span><span class="font-semibold text-brass">10</span></li>
+          <li class="py-3 flex justify-between"><span>Chivas Regal</span><span class="font-semibold text-brass">8</span></li>
+          <li class="py-3 flex justify-between"><span>Jameson</span><span class="font-semibold text-brass">7</span></li>
+          <li class="py-3 flex justify-between"><span>Lismore 5yo</span><span class="font-semibold text-brass">7</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Whisky Single Malt</span><span class="i18n-es" hidden>Whisky de Malta</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Glen Broch</span><span class="font-semibold text-brass">8</span></li>
+          <li class="py-3 flex justify-between"><span>Cardhu</span><span class="font-semibold text-brass">9</span></li>
+          <li class="py-3 flex justify-between"><span>Glenfiddich 12yo</span><span class="font-semibold text-brass">9</span></li>
+          <li class="py-3 flex justify-between"><span>Glenmorangie 10yo</span><span class="font-semibold text-brass">9</span></li>
+          <li class="py-3 flex justify-between"><span>Glenlivet</span><span class="font-semibold text-brass">10</span></li>
+          <li class="py-3 flex justify-between"><span>Talisker 10yo</span><span class="font-semibold text-brass">10</span></li>
+          <li class="py-3 flex justify-between"><span>Macallan 12yo</span><span class="font-semibold text-brass">16</span></li>
+          <li class="py-3 flex justify-between"><span>Lagavulin 16yo</span><span class="font-semibold text-brass">18</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-x-10 mb-12">
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Rum</span><span class="i18n-es" hidden>Ron</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Arehucas</span><span class="font-semibold text-brass">4</span></li>
+          <li class="py-3 flex justify-between"><span>Ron Aldea Dorado</span><span class="font-semibold text-brass">5</span></li>
+          <li class="py-3 flex justify-between"><span>Matusalem Gran Reserva 15yo</span><span class="font-semibold text-brass">9</span></li>
+          <li class="py-3 flex justify-between"><span>Diplomático Reserva Exclusiva</span><span class="font-semibold text-brass">8</span></li>
+          <li class="py-3 flex justify-between"><span>Havana 7yo</span><span class="font-semibold text-brass">7</span></li>
+          <li class="py-3 flex justify-between"><span>Captain Morgan Spiced</span><span class="font-semibold text-brass">6</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Brandy &amp; Cognac</span><span class="i18n-es" hidden>Brandy y Coñac</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Magno</span><span class="font-semibold text-brass">4</span></li>
+          <li class="py-3 flex justify-between"><span>Carlos I</span><span class="font-semibold text-brass">9</span></li>
+          <li class="py-3 flex justify-between"><span>Renacimiento S.G.R.</span><span class="font-semibold text-brass">15</span></li>
+          <li class="py-3 flex justify-between"><span>1818 Brandy 23k Gold</span><span class="font-semibold text-brass">20</span></li>
+          <li class="py-3 flex justify-between"><span>Rémy Martin VSOP</span><span class="font-semibold text-brass">12</span></li>
+          <li class="py-3 flex justify-between"><span>Frapin XO Cognac</span><span class="font-semibold text-brass">30</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-x-10 mb-12">
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3">Gin</p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Tanqueray</span><span class="font-semibold text-brass">6</span></li>
+          <li class="py-3 flex justify-between"><span>Bombay Sapphire</span><span class="font-semibold text-brass">7</span></li>
+          <li class="py-3 flex justify-between"><span>Reykjavik Pink Strawberry</span><span class="font-semibold text-brass">6</span></li>
+          <li class="py-3 flex justify-between"><span>Gordon's Raspberry &amp; Redcurrant</span><span class="font-semibold text-brass">6</span></li>
+          <li class="py-3 flex justify-between"><span>Roku</span><span class="font-semibold text-brass">8</span></li>
+          <li class="py-3 flex justify-between"><span>Hendrick's</span><span class="font-semibold text-brass">8</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3">Vodka</p>
+        <ul class="divide-y divide-ink/10 text-sm font-light mb-8">
+          <li class="py-3 flex justify-between"><span>Smirnoff</span><span class="font-semibold text-brass">5</span></li>
+          <li class="py-3 flex justify-between"><span>Grey Goose</span><span class="font-semibold text-brass">7</span></li>
+          <li class="py-3 flex justify-between"><span>Citadelle</span><span class="font-semibold text-brass">7</span></li>
+        </ul>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Tequila &amp; Mezcal</span><span class="i18n-es" hidden>Tequila y Mezcal</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Jose Cuervo Blanco</span><span class="font-semibold text-brass">5</span></li>
+          <li class="py-3 flex justify-between"><span>Jose Cuervo Reposado</span><span class="font-semibold text-brass">5</span></li>
+          <li class="py-3 flex justify-between"><span>Cofradía Reposado</span><span class="font-semibold text-brass">8</span></li>
+          <li class="py-3 flex justify-between"><span>Gusano de Oro</span><span class="font-semibold text-brass">10</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-ink text-parchment p-6 text-center reveal">
+      <p class="eyebrow text-lightgold text-[0.65rem] mb-2"><span class="i18n-en">Shots From The Freezer</span><span class="i18n-es" hidden>Chupitos del Congelador</span></p>
+      <p class="text-sm text-parchment/80">Jägermeister &middot; Campari &middot; Gammel Dansk &middot; Fireball &middot; Limoncello</p>
+      <p class="font-semibold text-lightgold mt-2">4 € <span class="i18n-en">each</span><span class="i18n-es" hidden>cada uno</span></p>
+    </div>
+  </section>
+
+  <!-- BEER & SANGRIA -->
+  <section class="reveal">
+    <div class="flex items-center gap-4 mb-10">
+      <span class="rule-line flex-1"></span>
+      <h2 class="eyebrow text-brass text-sm whitespace-nowrap"><span class="i18n-en">Beer &amp; Sangria</span><span class="i18n-es" hidden>Cerveza y Sangría</span></h2>
+      <span class="rule-line flex-1"></span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-x-10 mb-12">
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Draft Beer</span><span class="i18n-es" hidden>Cervezas de Barril</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3">Dorada Especial</li>
+          <li class="py-3">Stella Artois</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-[0.65rem] text-brass mb-3"><span class="i18n-en">Bottled Beer</span><span class="i18n-es" hidden>Cervezas Embotelladas</span></p>
+        <ul class="divide-y divide-ink/10 text-sm font-light">
+          <li class="py-3 flex justify-between"><span>Corona Extra</span><span class="font-semibold text-brass">3</span></li>
+          <li class="py-3 flex justify-between"><span>Dorada Pilsen</span><span class="font-semibold text-brass">2</span></li>
+          <li class="py-3 flex justify-between"><span>Dorada Sin Alcohol 0,5%</span><span class="font-semibold text-brass">2</span></li>
+          <li class="py-3 flex justify-between"><span>Dorada Especial Tostada</span><span class="font-semibold text-brass">3</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="rounded-xl border border-brass/20 p-6 text-center">
+        <p class="eyebrow text-[0.65rem] text-brass mb-2"><span class="i18n-en">Low ABV Beer Cocktail</span><span class="i18n-es" hidden>Cóctel de Cerveza Suave</span></p>
+        <p class="accent text-lg mb-2"><span class="i18n-en">Shandy</span><span class="i18n-es" hidden>Clara</span></p>
+        <p class="font-semibold text-brass">4 €</p>
+      </div>
+      <div class="rounded-xl border border-brass/20 p-6">
+        <p class="eyebrow text-[0.65rem] text-brass mb-2 text-center"><span class="i18n-en">Red Sangria</span><span class="i18n-es" hidden>Sangría Tinta</span></p>
+        <p class="text-sm text-ink/60 text-center mb-4 font-light">
+          <span class="i18n-en">Vermouth di Torino, brandy, Cointreau, Licor 43, red wine, orange juice, cinnamon, orange soda</span>
+          <span class="i18n-es" hidden>Vermut di Torino, brandy, Cointreau, Licor 43, vino tinto, zumo de naranja, canela, refresco de naranja</span>
+        </p>
+        <div class="flex justify-center gap-8 text-sm">
+          <span><span class="i18n-en">1/2 litre</span><span class="i18n-es" hidden>1/2 litro</span> <span class="font-semibold text-brass">14 €</span></span>
+          <span><span class="i18n-en">1 litre</span><span class="i18n-es" hidden>1 litro</span> <span class="font-semibold text-brass">23 €</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-20 text-center reveal">
+    <a href="brand_assets/drinks_menu.pdf" download class="btn-dark">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5m0 0 4.5-4.5M12 16.5V3" /></svg>
+      <span class="i18n-en">Download Full Drinks List (PDF)</span><span class="i18n-es" hidden>Descargar Carta de Bebidas Completa (PDF)</span>
+    </a>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#141110] text-parchment/70 pt-16 pb-8 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 mb-12">
+    <div>
+      <img src="brand_assets/logo_white.jpg" alt="B on the Rocks" class="h-14 w-auto mb-4 rounded-sm">
+      <p class="text-sm leading-relaxed text-parchment/60 max-w-xs">
+        <span class="i18n-en">An antique restaurant in the center of Alcalá village, Tenerife.</span>
+        <span class="i18n-es" hidden>Un restaurante de anticuario en el centro del pueblo de Alcalá, Tenerife.</span>
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow text-lightgold text-[0.65rem] mb-4"><span class="i18n-en">Explore</span><span class="i18n-es" hidden>Explorar</span></p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="index.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Home</span><span class="i18n-es" hidden>Inicio</span></a></li>
+        <li><a href="menu.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Menu</span><span class="i18n-es" hidden>Menú</span></a></li>
+        <li><a href="wine.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Wine List</span><span class="i18n-es" hidden>Carta de Vinos</span></a></li>
+        <li><a href="drinks.html" class="hover:text-lightgold transition-colors"><span class="i18n-en">Drinks</span><span class="i18n-es" hidden>Bebidas</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow text-lightgold text-[0.65rem] mb-4"><span class="i18n-en">Reach Out</span><span class="i18n-es" hidden>Contacto</span></p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="tel:+34653786668" class="hover:text-lightgold transition-colors">+34 653 78 66 68</a></li>
+        <li>C. la Pl., 13, 38686 Alcalá</li>
+        <li><a href="https://www.instagram.com/bontherocks/" target="_blank" rel="noopener" class="hover:text-lightgold transition-colors">@bontherocks</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto rule-line mb-6"></div>
+  <p class="max-w-6xl mx-auto text-xs text-parchment/40 text-center md:text-left">&copy; 2026 B on the Rocks &middot; Calle la Plaza 13, Alcalá, Santa Cruz de Tenerife</p>
+</footer>
+
+<!-- RESERVE MODAL -->
+<div id="reserve-modal" class="hidden fixed inset-0 z-[100]" aria-hidden="true">
+  <div class="absolute inset-0 bg-ink/80 backdrop-blur-sm" data-reserve-close></div>
+  <div class="relative z-10 flex min-h-full items-center justify-center p-4 sm:p-6">
+    <div class="relative w-full max-w-md bg-parchment rounded-2xl shadow-gold-lg grain max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="reserve-title">
+      <button type="button" class="absolute top-4 right-4 text-ink/40 hover:text-ink transition-colors z-10" data-reserve-close aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+      </button>
+      <div class="p-8 sm:p-10 relative z-[6]">
+        <div id="reserve-form-state">
+          <p class="eyebrow text-brass text-xs mb-2 text-center"><span class="i18n-en">Reserve a Table</span><span class="i18n-es" hidden>Reservar una Mesa</span></p>
+          <h3 id="reserve-title" class="font-bold text-2xl md:text-3xl text-center mb-2"><span class="i18n-en">Join Us On The Rocks</span><span class="i18n-es" hidden>Únete a Nosotros</span></h3>
+          <p class="text-center text-sm text-ink/55 font-light mb-7"><span class="i18n-en">Dinner served 18:00–23:00, last orders 22:00.</span><span class="i18n-es" hidden>Cena servida de 18:00 a 23:00, última comanda 22:00.</span></p>
+          <form id="reserve-form" class="space-y-4">
+            <div class="reserve-field">
+              <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Name</span><span class="i18n-es" hidden>Nombre</span></label>
+              <input type="text" name="name" required class="reserve-input" data-en-placeholder="Your full name" data-es-placeholder="Tu nombre completo" placeholder="Your full name">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="reserve-field">
+                <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Guests</span><span class="i18n-es" hidden>Comensales</span></label>
+                <select name="size" required class="reserve-input">
+                  <option data-en-text="1 Guest" data-es-text="1 Persona">1 Guest</option>
+                  <option data-en-text="2 Guests" data-es-text="2 Personas" selected>2 Guests</option>
+                  <option data-en-text="3 Guests" data-es-text="3 Personas">3 Guests</option>
+                  <option data-en-text="4 Guests" data-es-text="4 Personas">4 Guests</option>
+                  <option data-en-text="5 Guests" data-es-text="5 Personas">5 Guests</option>
+                  <option data-en-text="6 Guests" data-es-text="6 Personas">6 Guests</option>
+                  <option data-en-text="7 Guests" data-es-text="7 Personas">7 Guests</option>
+                  <option data-en-text="8 Guests" data-es-text="8 Personas">8 Guests</option>
+                  <option data-en-text="9+ Guests (please call)" data-es-text="9+ Personas (llamar, por favor)">9+ Guests (please call)</option>
+                </select>
+              </div>
+              <div class="reserve-field">
+                <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Date</span><span class="i18n-es" hidden>Fecha</span></label>
+                <input type="date" name="date" required class="reserve-input">
+              </div>
+            </div>
+            <div class="reserve-field">
+              <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Time</span><span class="i18n-es" hidden>Hora</span></label>
+              <select name="time" required class="reserve-input">
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00" selected>19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+                <option value="22:00">22:00</option>
+              </select>
+            </div>
+            <div class="reserve-field">
+              <label class="block text-[0.65rem] text-brass mb-1.5"><span class="i18n-en">Message</span><span class="i18n-es" hidden>Mensaje</span> <span class="text-ink/35 normal-case tracking-normal font-normal">(<span class="i18n-en">optional</span><span class="i18n-es" hidden>opcional</span>)</span></label>
+              <textarea name="message" rows="3" class="reserve-input" data-en-placeholder="Allergies, special occasions, seating preferences…" data-es-placeholder="Alergias, ocasiones especiales, preferencias de mesa…" placeholder="Allergies, special occasions, seating preferences…"></textarea>
+            </div>
+            <button type="submit" class="btn-solid w-full justify-center">
+              <span class="i18n-en">Request Reservation</span><span class="i18n-es" hidden>Solicitar Reserva</span>
+            </button>
+            <p class="text-center text-xs text-ink/40 font-light"><span class="i18n-en">Prefer to talk it through?</span><span class="i18n-es" hidden>¿Prefieres hablarlo?</span> <a href="tel:+34653786668" class="text-brass hover:underline">+34 653 78 66 68</a></p>
+          </form>
+        </div>
+        <div id="reserve-confirm-state" class="hidden text-center py-6">
+          <div class="mx-auto mb-5 h-14 w-14 rounded-full bg-brass/10 flex items-center justify-center text-brass">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+          </div>
+          <h3 class="font-bold text-2xl mb-3"><span class="i18n-en">Request Received</span><span class="i18n-es" hidden>Solicitud Recibida</span></h3>
+          <p id="reserve-confirm-detail" class="text-sm text-ink/70 font-light leading-relaxed max-w-xs mx-auto"></p>
+          <button type="button" data-reserve-close class="btn-dark mt-7"><span class="i18n-en">Close</span><span class="i18n-es" hidden>Cerrar</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
